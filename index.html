@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ALFA | Portal de distribuidores</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <noscript>Activa JavaScript para utilizar el portal.</noscript>
+
+  <div id="login-view" class="login-page">
+    <video id="film" class="film" muted playsinline preload="metadata" poster="assets/poster.jpg" aria-hidden="true"></video>
+    <div class="film-shade"></div>
+
+    <header class="login-head">
+      <a href="#" aria-label="ALFA">
+        <img src="assets/logo-alfa.webp" alt="ALFA">
+      </a>
+      <span>PORTAL B2B <i></i> DISTRIBUIDORES ALFA</span>
+    </header>
+
+    <main class="login-layout">
+      <section class="hero-copy">
+        <div class="eyebrow light"><span></span> ALFA / B2B</div>
+        <h1>Conecta tu negocio<br>con <em>ALFA.</em></h1>
+        <p>Una experiencia comercial elegante para distribuidores. Consulta tu actividad, pedidos, compras y recursos desde un solo lugar.</p>
+
+        <div class="video-pills" id="video-pills" aria-label="Campañas de video"></div>
+
+        <div class="hero-foot">
+          <b id="campaign-number">01</b>
+          <div></div>
+          <span>EXPERIENCIA COMERCIAL PARA DISTRIBUIDORES</span>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <div class="eyebrow"><span></span> ACCESO A DISTRIBUIDORES</div>
+        <h2>Bienvenido.</h2>
+        <p>Ingresa a tu cuenta para consultar tu actividad comercial.</p>
+
+        <form id="demo-login" autocomplete="off">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="off" readonly value="compras@empresa.example" maxlength="254" placeholder="correo@empresa.com" required>
+
+          <label for="password">Contraseña</label>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="off" readonly value="accesoejemplo" maxlength="256" placeholder="Tu contraseña" required>
+            <button id="show-pass" type="button" aria-label="Mostrar contraseña">Ver</button>
+          </div>
+
+          <p class="error" role="alert"></p>
+          <button class="primary" type="submit">Iniciar sesión</button>
+        </form>
+
+        <div class="secure"><span></span> ALFA PRODUCTORA METÁLICA · B2B</div>
+      </section>
+    </main>
+
+    <footer class="login-foot">
+      <span>ALFA PRODUCTORA METÁLICA</span>
+      <div class="login-foot-actions">
+        <button id="pause-film" type="button">Pausar video</button>
+      </div>
+      <span>PORTAL COMERCIAL</span>
+    </footer>
+  </div>
+
+  <div id="panel-view" class="panel-page" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo-alfa.webp" alt="ALFA">
+        <span>BUSINESS PORTAL</span>
+      </a>
+      <div class="nav-caption">TU ESPACIO</div>
+      <nav>
+        <a class="nav-link active" href="#inicio"><span>◫</span> Resumen</a>
+        <a class="nav-link" href="#pedidos"><span>▤</span> Mis pedidos</a>
+        <a class="nav-link" href="#compras"><span>◇</span> Mis compras</a>
+        <a class="nav-link" href="#recursos"><span>○</span> Recursos</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="mini-dot"></span> PORTAL DE DISTRIBUIDORES
+        <form id="demo-logout"><button class="logout" type="submit">Cerrar sesión</button></form>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="crumb">ALFA B2B</span> <span class="slash">/</span> <b>Panel principal</b></div>
+        <div class="profile"><span class="avatar">A</span><div><b>Distribuidor</b><small>Cuenta de distribuidor</small></div></div>
+      </header>
+
+      <main id="inicio" class="main">
+        <div class="welcome">
+          <div>
+            <div class="eyebrow"><span></span> TU NEGOCIO, EN PERSPECTIVA</div>
+            <h1 tabindex="-1">Hola, Distribuidor.</h1>
+            <p>Consulta el estado de tu relación comercial con ALFA.</p>
+          </div>
+          <span id="demo" class="demo">DATOS ILUSTRATIVOS</span>
+        </div>
+
+        <section class="hero-panel">
+          <div>
+            <div class="eyebrow light"><span></span> RED DE DISTRIBUCIÓN ALFA</div>
+            <h2>El siguiente paso<br>de tu negocio.</h2>
+            <p>Información comercial en un solo lugar.</p>
+          </div>
+          <div class="hero-deco" aria-hidden="true">A</div>
+          <a href="#pedidos" class="hero-link">Consultar pedidos</a>
+        </section>
+
+        <section class="metrics" aria-label="Indicadores de compras">
+          <article class="metric"><span>Compras últimos 12 meses</span><strong id="total">—</strong><small>Importe acumulado · MXN</small></article>
+          <article class="metric"><span>Compras del mes</span><strong id="month">—</strong><small id="delta">Comparación mensual</small></article>
+          <article class="metric"><span>Pedidos en curso</span><strong id="pending">—</strong><small>En preparación o en tránsito</small></article>
+          <article class="metric"><span>Pedidos últimos 12 meses</span><strong id="count">—</strong><small>No incluye cancelados</small></article>
+        </section>
+
+        <section id="compras" class="analytics">
+          <article class="chart-card">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow"><span></span> ACTIVIDAD COMERCIAL</div>
+                <h2>Evolución de tus compras</h2>
+                <p>Importes por mes · MXN</p>
+              </div>
+              <div class="seg"><button type="button" data-period="6" aria-pressed="true">6 meses</button><button type="button" data-period="12" aria-pressed="false">12 meses</button></div>
+            </div>
+            <div id="chart" class="chart" role="img" aria-label="Gráfica de compras"></div>
+            <div class="chart-summary" id="chart-summary"></div>
+          </article>
+
+          <article class="insight">
+            <div class="eyebrow"><span></span> SEGUIMIENTO</div>
+            <h2>Estado de pedidos</h2>
+            <div id="status-list" class="status-list"></div>
+            <p>Últimos pedidos registrados. Consulta el detalle en la tabla.</p>
+          </article>
+        </section>
+
+        <section id="pedidos" class="orders">
+          <div class="section-head">
+            <div><div class="eyebrow"><span></span> OPERACIÓN</div><h2>Pedidos recientes</h2></div>
+            <label class="filter">Estado <select id="filter"><option value="">Todos</option><option>Entregado</option><option>En tránsito</option><option>En preparación</option><option>Cancelado</option></select></label>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Importe MXN</th><th>Estado</th></tr></thead><tbody id="order-rows"></tbody></table></div>
+        </section>
+
+        <section id="recursos" class="resources">
+          <div>
+            <div class="eyebrow"><span></span> CONECTA CON ALFA</div>
+            <h2>Estamos para ayudarte.</h2>
+            <p>Para cotizaciones, disponibilidad y dudas comerciales, contacta a tu ejecutivo.</p>
+          </div>
+          <a href="mailto:mail@alfamx.com">Contactar a ALFA</a>
+        </section>
+
+        <footer class="panel-foot">ALFA PRODUCTORA METÁLICA <span>PORTAL B2B</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
